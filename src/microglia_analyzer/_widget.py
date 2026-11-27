@@ -515,11 +515,18 @@ class MicrogliaAnalyzerWidget(QWidget):
     def set_calibration(self, size, unit):
         self.calibration_input.setText(f"{size:.3f}")
         self.unit_selector.setCurrentText(unit)
-        self.viewer.scale_bar.unit = unit
+        # The plugin currently handles 2D images only: apply the calibration to
+        # the two displayed dimensions (the last two, i.e. y/x) and leave any
+        # other axis (z, t, channels) with its own scale and units untouched.
         for layer in self.viewer.layers:
-            layer.scale = (size, size)
+            scale = list(layer.scale)
+            scale[-2:] = (size, size)
+            layer.scale = scale
+            units = list(layer.units)
+            units[-2:] = (unit, unit)
+            layer.units = units
         self.pixel_size_label.setText(f"Pixel size: {size:.3f} {unit}")
-        self.viewer.scale_bar.visible = True
+        self.viewer.canvas.overlays.scale_bar.visible = True
         self.mam.set_calibration(size, unit)
 
     def update_seg_pp(self):
