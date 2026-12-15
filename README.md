@@ -6,6 +6,10 @@
 
 # What is it?
 
+<div align='center'>
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/fd26f1ed-64aa-4ff5-b4df-4220d12729ad" />
+</div>
+
 A Napari plugin that allows for the segmentation and classification of microglia on 2D fluorescent images.
 Z-stacks and time series are not handled.
 
